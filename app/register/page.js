@@ -1,8 +1,11 @@
 "use client";
 
+//npm install react-hot-toast---to read
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link"
+//import Providers from "./providers";
+
 // import api from "../../lib/axios";
 import api from "@/lib/axios";
 

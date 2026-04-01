@@ -19,6 +19,7 @@
 
 
 import "./globals.css";
+import Providers from "./providers";
 
 export const metadata = {
   title: "TODO App",
@@ -28,7 +29,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-gray-100">{children}</body>
+      <body className="min-h-screen bg-gray-100">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

@@ -1,49 +1,35 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function Navbar() {
   const router = useRouter();
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    router.push("/login");
+  const handleLogout = async () => {
+    try {
+      await fetch("http://localhost:5000/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("user");
+
+      router.push("/login");
+    } catch (error) {
+      console.error("Logout failed", error);
+    }
   };
 
   return (
-    <nav
-      style={{
-        padding: "15px 20px",
-        backgroundColor: "#2563eb",
-        color: "white",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-      }}
-    >
-      <h2>Todo Dashboard</h2>
-
-      <div style={{ display: "flex", gap: "15px", alignItems: "center" }}>
-        <Link href="/dashboard" style={{ color: "white", textDecoration: "none" }}>
-          Dashboard
-        </Link>
-
-        <button
-          onClick={handleLogout}
-          style={{
-            padding: "8px 14px",
-            border: "none",
-            borderRadius: "6px",
-            backgroundColor: "white",
-            color: "#2563eb",
-            cursor: "pointer",
-            fontWeight: "bold",
-          }}
-        >
-          Logout
-        </button>
-      </div>
+    <nav className="bg-white shadow-md px-6 py-4 flex justify-between items-center">
+      <h1 className="text-xl font-bold">TODO Dashboard</h1>
+      <button
+        onClick={handleLogout}
+        className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
+      >
+        Logout
+      </button>
     </nav>
   );
 }
